@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio. Scaper Web Studio</title>
+<meta name="description" content="Project showcase from Scaper Web Studio: websites, software and digital marketing work.">
+<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div class="grid-backdrop" aria-hidden="true"></div>
+<div class="reg tl" aria-hidden="true"></div>
+<div class="reg tr" aria-hidden="true"></div>
+<div class="reg bl" aria-hidden="true"></div>
+<div class="reg br" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo-mark.png" alt="Scaper Web Studio" class="logo-mark-img">
+        <span>SCAPER<span class="logo-sub">WEB STUDIO</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#process">Process</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="index.html#studio">Studio</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact" class="nav-cta">Start a project</a>
+      </div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html#capabilities">Capabilities</a>
+  <a href="index.html#process">Process</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="index.html#testimonials">Testimonials</a>
+  <a href="index.html#studio">Studio</a>
+  <a href="index.html#faq">FAQ</a>
+  <a href="index.html#contact" class="nav-cta">Start a project</a>
+</div>
+
+<main>
+  <section class="portfolio-hero">
+    <div class="wrap">
+      <div class="section-tag">Project showcase</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(2.2rem,4.6vw,3.6rem); letter-spacing:-0.02em; max-width:18ch; margin-bottom:20px;">Some of what we've built.</h1>
+      <p class="hero-sub" style="margin-bottom:0;">A running record of websites, software and marketing work. New projects get added here as they wrap up.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="portfolio-filters reveal">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="Web">Web</button>
+        <button class="filter-btn" data-filter="Software">Software</button>
+        <button class="filter-btn" data-filter="Marketing">Marketing</button>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+      <p class="placeholder-note">The projects shown above are placeholders. Add your own in assets/js/projects-data.js and drop images into assets/img/portfolio/.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="stamp reveal">
+        <div class="section-tag" style="justify-content:center; display:flex;">Like what you see</div>
+        <h2>Let's build <em>something together.</em></h2>
+        <p>Send a brief, or just a rough idea. We'll come back with scope, timeline and cost before anything is built.</p>
+        <a href="mailto:scaperwebstudio@gmail.com" class="btn btn-primary">scaperwebstudio@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand"><img src="assets/img/logo-mark.png" alt=""><span>Scaper Web Studio</span></div>
+        <p style="color:var(--muted-dim); font-size:13px; max-width:32ch;">Web development, software and application development, and digital marketing. Built as one studio.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="index.html#capabilities">Capabilities</a>
+        <a href="index.html#process">Process</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="index.html#studio">Studio</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:scaperwebstudio@gmail.com">scaperwebstudio@gmail.com</a>
+        <a href="index.html#contact">Start a project</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span data-year></span> SCAPER WEB STUDIO</span>
+      <span>SHEET 1 OF 1</span>
+    </div>
+    <div class="wordmark-outline" aria-hidden="true">SCAPER</div>
+  </div>
+</footer>
+
+<script src="assets/js/projects-data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
