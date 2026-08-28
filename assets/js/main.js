@@ -1,6 +1,20 @@
 // Replace this with your own Formspree (or similar) endpoint to receive contact form submissions.
 // Sign up at https://formspree.io, create a form, and paste its endpoint URL here.
-const FORM_ENDPOINT = "https://formspree.io/f/yourFormID";
+const FORM_ENDPOINT = "https://formspree.io/f/xljeekbq";
+
+(function initIntroLoader(){
+  const loader = document.getElementById('intro-loader');
+  if(!loader) return;
+  const minDelay = new Promise(resolve => setTimeout(resolve, 700));
+  const pageLoad = new Promise(resolve => {
+    if(document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+  Promise.all([minDelay, pageLoad]).then(() => {
+    loader.classList.add('hide');
+    setTimeout(() => loader.remove(), 700);
+  });
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
@@ -90,8 +104,8 @@ function setupContactForm(){
     if(!valid) return;
 
     submitBtn.dataset.loading = "true";
-    const originalLabel = submitBtn.textContent;
-    submitBtn.textContent = "Sending...";
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span class="loader" data-text="Sending"></span>';
     status.classList.remove('show','success','error');
 
     try{
@@ -119,7 +133,7 @@ function setupContactForm(){
       status.classList.add('show','error');
     } finally{
       submitBtn.dataset.loading = "false";
-      submitBtn.textContent = originalLabel;
+      submitBtn.innerHTML = originalHTML;
     }
   });
 }
@@ -153,21 +167,20 @@ function setupPortfolio(){
       return;
     }
     grid.innerHTML = items.map(project => `
-      <div class="portfolio-card reveal">
+      <a class="portfolio-card reveal" href="${project.caseStudy}">
         <div class="portfolio-media">
           ${project.image
             ? `<img src="${project.image}" alt="${project.title}" loading="lazy">`
             : `<div class="portfolio-placeholder"><div class="ph-icon"></div>Add a project image here</div>`
           }
-          <div class="portfolio-overlay"><span>View project</span></div>
+          <div class="portfolio-overlay"><span>View case study &rarr;</span></div>
         </div>
         <div class="portfolio-body">
           <div class="portfolio-tag">${project.category}</div>
           <h3>${project.title}</h3>
           <p>${project.description}</p>
-          ${project.link ? `<a class="portfolio-link" href="${project.link}" target="_blank" rel="noopener">Visit live site &rarr;</a>` : ''}
         </div>
-      </div>
+      </a>
     `).join('');
     setupScrollReveal();
   };
@@ -176,9 +189,11 @@ function setupPortfolio(){
 
   document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if(btn.classList.contains('active')) return;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      render(btn.dataset.filter);
+      grid.innerHTML = '<div class="portfolio-loading"><span class="loader" data-text="Loading projects"></span></div>';
+      setTimeout(() => render(btn.dataset.filter), 350);
     });
   });
 }
