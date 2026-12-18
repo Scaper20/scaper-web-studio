@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupContactForm();
   setupPortfolio();
   renderTestimonials();
+  setupHoverEffects(document);
 });
 
 function setupMobileMenu(){
@@ -167,7 +168,8 @@ function setupPortfolio(){
       return;
     }
     grid.innerHTML = items.map(project => `
-      <a class="portfolio-card reveal" href="${project.caseStudy}">
+      <article class="portfolio-card reveal" data-tilt>
+        <a class="portfolio-card-link" href="${project.caseStudy}" aria-label="${project.title} case study"></a>
         <div class="portfolio-media">
           ${project.image
             ? `<img src="${project.image}" alt="${project.title}" loading="lazy">`
@@ -179,10 +181,12 @@ function setupPortfolio(){
           <div class="portfolio-tag">${project.category}</div>
           <h3>${project.title}</h3>
           <p>${project.description}</p>
+          ${project.liveUrl ? `<a class="portfolio-live" href="${project.liveUrl}" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>` : ''}
         </div>
-      </a>
+      </article>
     `).join('');
     setupScrollReveal();
+    setupHoverEffects(grid);
   };
 
   render('All');
@@ -194,6 +198,72 @@ function setupPortfolio(){
       btn.classList.add('active');
       grid.innerHTML = '<div class="portfolio-loading"><span class="loader" data-text="Loading projects"></span></div>';
       setTimeout(() => render(btn.dataset.filter), 350);
+    });
+  });
+}
+
+
+// HOVER EFFECTS
+// Only on devices with a real mouse; skipped when the user prefers reduced motion.
+const CAN_HOVER = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setupHoverEffects(root){
+  if(!CAN_HOVER || !root) return;
+
+  // 1. Spotlight: a soft glow that follows the cursor across cards.
+  root.querySelectorAll('.service-card, .value-card, .testimonial-card, .founder-card, .portfolio-card, .cs-fact, .faq-item, .contact-detail')
+    .forEach(el => {
+      if(el.dataset.spot) return;
+      el.dataset.spot = '1';
+      el.classList.add('spotlight');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+  // 2. 3D tilt on portfolio cards, plus the screenshot scrolls through the whole site.
+  root.querySelectorAll('[data-tilt]').forEach(card => {
+    if(card.dataset.tiltReady) return;
+    card.dataset.tiltReady = '1';
+    const img = card.querySelector('.portfolio-media img');
+    const setScrollTime = () => {
+      if(!img || !img.naturalWidth) return;
+      // Taller screenshots scroll for longer so the speed feels the same on every card.
+      const ratio = img.naturalHeight / img.naturalWidth;
+      card.style.setProperty('--scroll-time', `${Math.min(9, Math.max(2.5, ratio * 1.6)).toFixed(2)}s`);
+    };
+    if(img){ img.complete ? setScrollTime() : img.addEventListener('load', setScrollTime, { once:true }); }
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  // 3. Magnetic buttons: they lean toward the cursor.
+  root.querySelectorAll('.btn, .nav-cta, .filter-btn').forEach(btn => {
+    if(btn.dataset.magnet) return;
+    btn.dataset.magnet = '1';
+    btn.classList.add('magnetic');
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - (r.left + r.width / 2);
+      const y = e.clientY - (r.top + r.height / 2);
+      btn.style.setProperty('--tx', `${(x * 0.25).toFixed(1)}px`);
+      btn.style.setProperty('--ty', `${(y * 0.35).toFixed(1)}px`);
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.setProperty('--tx', '0px');
+      btn.style.setProperty('--ty', '0px');
     });
   });
 }

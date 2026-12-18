@@ -1,6 +1,12 @@
-Drop project screenshots/images in this folder, then reference them from
-assets/js/projects-data.js like this:
+Each project has its own folder here, for example assets/img/portfolio/kachi/:
 
-  image: "assets/img/portfolio/your-file-name.jpg"
+  1.jpg       hero shot for the case study page (1200x900)
+  2-4.jpg     gallery shots for the case study page (1200x750)
+  scroll.jpg  a tall full-page screenshot (640px wide). The portfolio card uses it
+              and scrolls through it on hover, so visitors get a quick tour of the site.
 
-Recommended image ratio: 4:3 (e.g. 1200x900px) so cards line up neatly in the grid.
+Reference them from assets/js/projects-data.js, e.g.
+  image: "assets/img/portfolio/kachi/scroll.jpg"
+
+Keep images as compressed JPEGs (quality around 70-80) so the site stays light
+and well inside the Vercel free-plan bandwidth.

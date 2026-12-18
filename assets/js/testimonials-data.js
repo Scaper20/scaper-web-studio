@@ -6,7 +6,7 @@
 const TESTIMONIALS = [
   {
     name: "Chidi A.",
-    role: "Founder, BetriX",
+    role: "Founder, KiqStat",
     quote: "I needed a team who could handle live data and a real prediction model, not just a template site. The Scaper Web Studio team built exactly that and explained every step along the way.",
     initials: "CA"
   },

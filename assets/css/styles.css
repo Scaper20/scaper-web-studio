@@ -397,3 +397,66 @@ a.portfolio-card{ text-decoration:none; color:inherit; }
   .intro-loader{ transition:none; }
   .loader::before{ animation:none; background-position:left; }
 }
+
+/* ===== HOVER EFFECTS ===== */
+/* Portfolio cards: whole card links to the case study, "Live site" sits on top */
+.portfolio-card{ position:relative; --rx:0deg; --ry:0deg; transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition:transform .5s var(--ease), border-color .35s, box-shadow .5s var(--ease); will-change:transform; }
+.portfolio-card:hover{ transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px); box-shadow:0 30px 60px -28px var(--brand-glow), 0 0 0 1px rgba(143,216,255,0.08); }
+.portfolio-card-link{ position:absolute; inset:0; z-index:2; border-radius:inherit; }
+.portfolio-card-link:focus-visible{ outline:2px solid var(--brand-light); outline-offset:3px; }
+.portfolio-card:focus-within{ border-color:var(--brand-dark); }
+
+/* The screenshot scrolls through the full page on hover, like a quick visit to the site */
+.portfolio-media img{ object-position:50% 0%; transition:object-position .9s var(--ease), transform .6s var(--ease), filter .4s; }
+.portfolio-card:hover .portfolio-media img{ transform:scale(1.02); object-position:50% 100%; transition:object-position var(--scroll-time, 5s) cubic-bezier(.45,.05,.55,.95), transform .6s var(--ease), filter .4s; }
+.portfolio-overlay{ background:linear-gradient(0deg, rgba(7,8,11,0.85), transparent 45%); }
+.portfolio-overlay span{ transform:translateY(8px); transition:transform .4s var(--ease); }
+.portfolio-card:hover .portfolio-overlay span{ transform:translateY(0); }
+.portfolio-body h3{ transition:color .3s; }
+.portfolio-card:hover .portfolio-body h3{ color:var(--brand-light); }
+
+.portfolio-live{ position:relative; z-index:3; display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--paper); text-decoration:none; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,0.02); transition:border-color .25s, color .25s, background .25s, transform .25s var(--ease); }
+.portfolio-live span{ display:inline-block; transition:transform .3s var(--ease); }
+.portfolio-live:hover{ color:var(--ink); background:var(--gradient-brand); border-color:transparent; transform:translateY(-2px); }
+.portfolio-live:hover span{ transform:translate(2px,-2px); }
+
+/* Spotlight: soft glow plus a lit border that follow the cursor (class added by JS) */
+.spotlight{ position:relative; isolation:isolate; }
+.spotlight::after,
+.spotlight::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .35s; }
+.spotlight::after{ z-index:1; background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(143,216,255,0.09), transparent 60%); }
+.spotlight::before{ z-index:1; padding:1px; background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(143,216,255,0.55), transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+.spotlight:hover::after,
+.spotlight:hover::before{ opacity:1; }
+
+/* Magnetic buttons (class added by JS): they lean toward the cursor */
+.magnetic{ --tx:0px; --ty:0px; transform:translate(var(--tx),var(--ty)); }
+.btn.magnetic:hover{ transform:translate(var(--tx), calc(var(--ty) - 3px)); }
+.nav-cta.magnetic:hover{ transform:translate(var(--tx), calc(var(--ty) - 2px)); }
+.filter-btn.magnetic:hover{ transform:translate(var(--tx), calc(var(--ty) - 2px)); }
+
+/* Light sweep across primary buttons */
+.btn-primary, .nav-cta{ position:relative; overflow:hidden; isolation:isolate; }
+.btn-primary::after, .nav-cta::after{ content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; z-index:-1; background:linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform:skewX(-20deg); transition:left .7s var(--ease); pointer-events:none; }
+.btn-primary:hover::after, .nav-cta:hover::after{ left:120%; }
+
+/* Case study images */
+.cs-gallery img, .cs-hero-image img{ transition:transform .6s var(--ease), box-shadow .6s var(--ease), border-color .3s, filter .4s; }
+.cs-gallery img:hover{ transform:translateY(-5px) scale(1.015); border-color:var(--brand-dark); box-shadow:0 24px 50px -24px var(--brand-glow); }
+.cs-hero-image:hover img{ transform:scale(1.015); }
+.cs-gallery:hover img:not(:hover){ filter:brightness(.7) saturate(.8); }
+
+/* Links that draw an underline */
+.footer-col a, .contact-detail a, .cs-fact a.cs-fact-value{ background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; transition:background-size .35s var(--ease), color .25s; }
+.footer-col a:hover, .contact-detail a:hover, .cs-fact a.cs-fact-value:hover{ background-size:100% 1px; text-decoration:none; }
+.breadcrumb{ transition:color .25s, transform .3s var(--ease); display:inline-block; }
+.breadcrumb:hover{ transform:translateX(-4px); }
+.cs-next a .cs-next-title{ transition:color .2s, transform .35s var(--ease); }
+.cs-next a:hover .cs-next-title{ transform:translateX(6px); }
+
+@media (hover:none), (prefers-reduced-motion: reduce){
+  .portfolio-card, .portfolio-card:hover{ transform:none; }
+  .portfolio-card:hover .portfolio-media img{ object-position:50% 0%; transform:none; }
+  .btn-primary::after, .nav-cta::after{ display:none; }
+}
