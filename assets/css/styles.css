@@ -472,4 +472,4 @@ a.portfolio-card{ text-decoration:none; color:inherit; }
 .concept-note{ margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted-dim); max-width:80ch; }
 /* Concept thumbnails are one screen, not a full-page scroll */
 .portfolio-card.is-concept:hover .portfolio-media img{ object-position:50% 0%; transform:scale(1.04); }
-@media (max-width:640px){ .portfolio-sections{ gap:56px; } .portfolio-filters{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-20px; } .filter-btn{ white-space:nowrap; } }
+@media (max-width:640px){ .portfolio-sections{ gap:56px; } .portfolio-filters{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-20px; scrollbar-width:none; } .portfolio-filters::-webkit-scrollbar{ display:none; } .filter-btn{ white-space:nowrap; } }
