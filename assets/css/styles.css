@@ -460,3 +460,16 @@ a.portfolio-card{ text-decoration:none; color:inherit; }
   .portfolio-card:hover .portfolio-media img{ object-position:50% 0%; transform:none; }
   .btn-primary::after, .nav-cta::after{ display:none; }
 }
+
+/* ===== PORTFOLIO SECTIONS ===== */
+.portfolio-sections{ display:flex; flex-direction:column; gap:72px; }
+.portfolio-section{ scroll-margin-top:90px; }
+.portfolio-section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:12px 32px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:18px; margin-bottom:28px; }
+.portfolio-section-head h2{ font-size:clamp(1.4rem,2.4vw,1.9rem); }
+.portfolio-section-head p{ color:var(--muted); font-size:14.5px; max-width:46ch; }
+.concept-badge{ position:absolute; top:12px; left:12px; z-index:1; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink); background:var(--brand-light); padding:5px 10px; border-radius:999px; box-shadow:0 4px 14px rgba(0,0,0,0.35); }
+.portfolio-card.is-concept .portfolio-tag{ color:var(--muted); }
+.concept-note{ margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted-dim); max-width:80ch; }
+/* Concept thumbnails are one screen, not a full-page scroll */
+.portfolio-card.is-concept:hover .portfolio-media img{ object-position:50% 0%; transform:scale(1.04); }
+@media (max-width:640px){ .portfolio-sections{ gap:56px; } .portfolio-filters{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-20px; } .filter-btn{ white-space:nowrap; } }

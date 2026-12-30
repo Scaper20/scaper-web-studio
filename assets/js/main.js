@@ -160,31 +160,65 @@ function renderTestimonials(){
 function setupPortfolio(){
   const grid = document.getElementById('portfolio-grid');
   if(!grid || typeof PROJECTS === 'undefined') return;
+  const sections = (typeof SECTIONS !== 'undefined' && SECTIONS.length)
+    ? SECTIONS
+    : [{ id: '_all', label: 'All', title: '', intro: '' }];
+  const inSection = (s) => s.id === '_all' ? PROJECTS : PROJECTS.filter(p => p.section === s.id);
 
-  const render = (filter) => {
-    const items = filter === 'All' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
-    if(!items.length){
-      grid.innerHTML = `<div class="portfolio-empty">No projects in this category yet. Check back soon.</div>`;
-      return;
-    }
-    grid.innerHTML = items.map(project => `
-      <article class="portfolio-card reveal" data-tilt>
-        <a class="portfolio-card-link" href="${project.caseStudy}" aria-label="${project.title} case study"></a>
+  // Build the filter buttons from the sections.
+  const filters = document.querySelector('.portfolio-filters');
+  if(filters && sections[0].id !== '_all'){
+    filters.innerHTML = `<button class="filter-btn active" data-filter="All">All</button>` +
+      sections.filter(s => inSection(s).length).map(s => `<button class="filter-btn" data-filter="${s.id}">${s.label}</button>`).join('');
+  }
+
+  const card = (project) => {
+    const concept = !!project.concept;
+    const href = concept ? project.liveUrl : project.caseStudy;
+    const linkAttrs = concept ? ' target="_blank" rel="noopener"' : '';
+    const linkLabel = concept ? `${project.title} concept site (opens in a new tab)` : `${project.title} case study`;
+    return `
+      <article class="portfolio-card reveal${concept ? ' is-concept' : ''}" data-tilt>
+        <a class="portfolio-card-link" href="${href}"${linkAttrs} aria-label="${linkLabel}"></a>
         <div class="portfolio-media">
           ${project.image
-            ? `<img src="${project.image}" alt="${project.title}" loading="lazy">`
+            ? `<img src="${project.image}" alt="${project.title}${concept ? ' concept homepage' : ''}" loading="lazy">`
             : `<div class="portfolio-placeholder"><div class="ph-icon"></div>Add a project image here</div>`
           }
-          <div class="portfolio-overlay"><span>View case study &rarr;</span></div>
+          ${concept ? '<span class="concept-badge">Concept</span>' : ''}
+          <div class="portfolio-overlay"><span>${concept ? 'Open the concept &#8599;' : 'View case study &rarr;'}</span></div>
         </div>
         <div class="portfolio-body">
-          <div class="portfolio-tag">${project.category}</div>
+          <div class="portfolio-tag">${concept ? 'Concept &middot; not a client project' : (project.category === 'Software' ? 'Our product' : 'Client project')}</div>
           <h3>${project.title}</h3>
           <p>${project.description}</p>
-          ${project.liveUrl ? `<a class="portfolio-live" href="${project.liveUrl}" target="_blank" rel="noopener">Live site <span aria-hidden="true">&#8599;</span></a>` : ''}
+          ${project.liveUrl ? `<a class="portfolio-live" href="${project.liveUrl}" target="_blank" rel="noopener">${concept ? 'View concept' : 'Live site'} <span aria-hidden="true">&#8599;</span></a>` : ''}
         </div>
       </article>
-    `).join('');
+    `;
+  };
+
+  const block = (s, showHead) => {
+    const items = inSection(s);
+    if(!items.length) return '';
+    const hasConcept = items.some(p => p.concept);
+    return `
+      <div class="portfolio-section" id="work-${s.id}">
+        ${showHead && s.title ? `
+          <div class="portfolio-section-head">
+            <h2>${s.title}</h2>
+            ${s.intro ? `<p>${s.intro}</p>` : ''}
+          </div>` : ''}
+        <div class="portfolio-grid">${items.map(card).join('')}</div>
+        ${hasConcept ? '<p class="concept-note">Cards marked Concept are design ideas we made to show a business what its site could be. They are not client projects, and the photos are stock stand-ins.</p>' : ''}
+      </div>
+    `;
+  };
+
+  const render = (filter) => {
+    const chosen = filter === 'All' ? sections : sections.filter(s => s.id === filter);
+    const html = chosen.map(s => block(s, true)).join('');
+    grid.innerHTML = html || `<div class="portfolio-empty">No projects in this section yet. Check back soon.</div>`;
     setupScrollReveal();
     setupHoverEffects(grid);
   };
